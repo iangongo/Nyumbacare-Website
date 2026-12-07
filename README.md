@@ -1,25 +1,36 @@
 # NyumbaCare Kenya 🌴✨
+
 *Your Space. Exceptional Care.*
 
-Boutique deep cleaning and property care services tailored for luxury coastal villas, private residences, and premium commercial properties along the Kenyan Coast.
-
----
+Specialized deep cleaning and property care services for coastal holiday villas, private residences, and commercial properties along the Kenyan Coast.
 
 ## 🌟 About the Project
-NyumbaCare Kenya delivers elite, detail-oriented cleaning services specializing in delicate coastal materials such as coral stone, terrazzo, and fine glass. This repository contains the source code for the official modern web application, built to provide a cinematic, buttery-smooth user experience.
 
-## ✨ Key Features & Aesthetic
-* **Cinematic Design:** Built with a strict, high-contrast luxury palette of absolute black (`#0A0A0A`), crisp white, and vibrant coral-red (`#E63946`).
-* **Interactive Services Grid:** Detailed coverage for Post-Construction, Holiday Villa Turnaround, Seasonal Deep Cleaning, and Upholstery Care.
-* **4-Stage Process Timeline:** An interactive breakdown guiding clients from Initial Assessment to Project Handover.
-* **Built-In Assistant & Quick Actions:** Instant click-to-action routing for WhatsApp bookings, direct email inquiries, and map navigation.
-* **Fully Responsive:** Optimized for seamless performance across mobile (Android/iOS) and desktop devices.
+**NyumbaCare Kenya** (led by Managing Director Kelvin Gongo, founded 2025) delivers detail-oriented cleaning, restoration, and pest control tailored to coastal materials—including coral stone, terrazzo, structural glass, local hardwood, and fabric-safe sanitation.
 
-## 🛠️ Tech Stack
-* **Framework / Build Tool:** Vite, React, TypeScript
-* **Styling & Motion:** Tailwind CSS, Lucide Icons
+This repository contains the web application for NyumbaCare Kenya, built with:
+- **Frontend & Full-Stack:** TanStack Start, React 19, Vite, `@tanstack/react-router`, and `@tanstack/react-query`
+- **Styling & UI:** Tailwind CSS, Radix UI primitives, and Lucide Icons
+- **Backend & AI Concierge:** Server functions (`createServerFn`), Supabase/PostgreSQL storage, and AI concierge support
+- **Testing:** Vitest
 
-## 📍 Contact & Location
-* **Office:** Shophouse Arcade, opposite Mephi Hospital, Mephi-Prison Road, Kilifi, Kenya
-* **Phone:** +254 184 172 735
-* **Email:** info@nyumbacarekenya.co.ke
+## ✨ Key Features & Experience
+
+- **Editorial Coastal Identity:** High-contrast dark and light themes plus an eye-comfort mode, paired with coastal backdrop textures, subtle motion/parallax, and optional ambient ocean audio.
+- **Specialized Services (01–05):**
+  1. **Post-Construction & Renovation**
+  2. **Holiday Villa Turnaround**
+  3. **Seasonal Residential Deep Cleaning**
+  4. **Fabric & Upholstery Care**
+  5. **Fumigation & Pest Control** (preventative and curative solutions following on-site inspection)
+- **4-Stage Protocol:** Initial Assessment → Tailored Quotation → Supervised Execution → Project Handover.
+- **Interactive Concierge & Direct Booking:** Guided inquiry chat, WhatsApp booking, phone/email contact, and map navigation.
+
+## 📍 Contact & Socials
+
+- **Office:** Shophouse Arcade, opposite Mephi Hospital, Mephi-Prison Road, Kilifi, Kenya
+- **Phone / WhatsApp:** +254 184 172 735
+- **Email:** info@nyumbacarekenya.co.ke
+- **Instagram:** https://instagram.com/nyumbacarekenya
+- **X (Twitter):** https://x.com/nyumbacarekenya
+- **LinkedIn:** https://www.linkedin.com/company/nyumba-care-kenya/home
