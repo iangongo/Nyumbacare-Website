@@ -1,0 +1,278 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.13 0 0);          /* #0A0A0A */
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.63 0.21 22);          /* #E63946 */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.63 0.21 22);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.63 0.21 22);
+  --paper: oklch(0.99 0 0);
+  --ink: oklch(0.13 0 0);
+  --glow: 0 0 40px -6px color-mix(in oklab, var(--primary) 70%, transparent);
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-mode {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.13 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.13 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.13 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  --border: oklch(0.13 0 0 / 14%);
+  --input: oklch(0.13 0 0 / 18%);
+  --ring: oklch(0.63 0.21 22);
+  --paper: oklch(1 0 0);
+  --ink: oklch(0.13 0 0);
+  --glow: 0 0 28px -8px color-mix(in oklab, var(--primary) 36%, transparent);
+}
+
+.site-cursor {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 85%, transparent);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 12%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 80ms linear;
+  will-change: transform;
+}
+
+.sound-bars { display: inline-flex; height: 1rem; align-items: center; gap: 2px; }
+.sound-bars span { width: 2px; height: 5px; border-radius: 9999px; background: currentColor; }
+.sound-bars span:nth-child(1) { animation: sound-wave 680ms ease-in-out infinite alternate; }
+.sound-bars span:nth-child(2) { animation: sound-wave 520ms ease-in-out infinite alternate-reverse; }
+.sound-bars span:nth-child(3) { animation: sound-wave 760ms ease-in-out infinite alternate; }
+.sound-bars span:nth-child(4) { animation: sound-wave 600ms ease-in-out infinite alternate-reverse; }
+@keyframes sound-wave { from { transform: scaleY(.55); } to { transform: scaleY(2.4); } }
+
+.hero-image, .backdrop-img {
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  transition: translate 700ms var(--ease-cine);
+  will-change: translate;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border);
+}
+@utility glow { box-shadow: var(--glow); }
+@utility eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--primary); font-weight: 600;
+}
+@utility reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 760ms var(--ease-cine), transform 760ms var(--ease-cine);
+  &[data-shown="true"] { opacity: 1; transform: none; }
+}
+@utility btn-coral {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--primary); color: var(--primary-foreground);
+  padding: 0.95rem 1.8rem; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600;
+  box-shadow: var(--glow); transition: transform .5s var(--ease-cine), box-shadow .5s;
+  &:hover { transform: translateY(-2px); box-shadow: 0 0 60px -4px var(--primary); }
+}
+@utility btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 40%, transparent); color: var(--foreground);
+  padding: 0.95rem 1.8rem; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600;
+  backdrop-filter: blur(10px); transition: all .5s var(--ease-cine);
+  &:hover { border-color: var(--primary); color: var(--primary); }
+}
+
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@utility animate-kenburns { animation: kenburns 18s var(--ease-cine) both; }
+@utility animate-rise { animation: rise 900ms var(--ease-cine) both; }
+
+/* Mobile / iOS / Android polish */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+  img { max-width: 100%; }
+}
+@media (hover: none) {
+  .reveal { transition-duration: .8s; }
+  .site-cursor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .animate-rise, .animate-kenburns, .site-cursor { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  .hero-image, .backdrop-img { animation: none !important; transition: none !important; translate: 0 0 !important; }
+  .sound-bars span { animation: none !important; }
+}
+
+/* Page backdrop: dim, slightly blurred, slow drift so it never competes with copy */
+@keyframes drift { from { transform: scale(1.06) translateY(0); } to { transform: scale(1.12) translateY(-1.5%); } }
+.backdrop-img { opacity: .8; filter: saturate(.85); animation: drift 40s ease-in-out infinite alternate; }
+
+/* Eye comfort mode: softer whites, warmer tint, less glow */
+.eyecare {
+  --foreground: oklch(0.88 0.015 80);
+  --card-foreground: oklch(0.88 0.015 80);
+  --muted-foreground: oklch(0.68 0.01 80);
+  --primary: oklch(0.6 0.16 25);
+  --glow: none;
+}
+
+/* In light mode, eye-comfort keeps text dark enough to remain readable. */
+.light-mode.eyecare {
+  --foreground: oklch(0.2 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  --primary: oklch(0.63 0.21 22);
+}
+
+.eyecare .backdrop-img { opacity: .45; animation: none; }
+.eyecare .hero-image, .eyecare .backdrop-img { animation: none !important; translate: 0 0 !important; }
+.light-mode .brand-logo { filter: invert(1) hue-rotate(180deg); }
+.light-mode .backdrop-img { opacity: .24; filter: saturate(.6); }
+.light-mode .backdrop-overlay { opacity: .45; }
+.light-mode .hero-overlay {
+  background-image: linear-gradient(
+    to top,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 74%, transparent) 52%,
+    color-mix(in oklab, var(--background) 22%, transparent) 100%
+  );
+}
+.light-mode.eyecare .backdrop-img { opacity: .2; }
+.light-mode header {
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--border);
+}
+.light-mode header nav a:not(.btn-coral) { color: var(--foreground); }
+.light-mode header nav.flex-col { background: var(--background); }
+.light-mode .btn-ghost {
+  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  color: var(--foreground);
+}
+.light-mode .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+@media (prefers-reduced-motion: reduce) { .backdrop-img { animation: none; } }
+
+/* A brief brand reveal over the same Kilifi villa image as the home page. */
+.opening-intro {
+  opacity: 1;
+  transition: opacity 720ms var(--ease-cine), transform 720ms var(--ease-cine);
+}
+.opening-intro[data-closing="true"] {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+.opening-intro__image {
+  opacity: 0.76;
+  transform: scale(1.08);
+  animation: intro-image-settle 4.2s var(--ease-cine) both;
+}
+.opening-intro__veil {
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink) 48%, transparent), color-mix(in oklab, var(--ink) 34%, transparent) 45%, color-mix(in oklab, var(--ink) 76%, transparent)),
+    linear-gradient(to right, color-mix(in oklab, var(--ink) 30%, transparent), transparent 70%);
+}
+.opening-intro__content { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+.opening-intro__logo {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: intro-brand-reveal 800ms var(--ease-cine) 120ms forwards;
+}
+.opening-intro__rule {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: intro-rule-reveal 900ms var(--ease-cine) 420ms forwards;
+}
+.opening-intro__title {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: intro-brand-reveal 850ms var(--ease-cine) 620ms forwards;
+}
+.opening-intro__skip {
+  top: max(1.25rem, env(safe-area-inset-top));
+  right: max(1.25rem, env(safe-area-inset-right));
+}
+@keyframes intro-image-settle {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+@keyframes intro-brand-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-rule-reveal {
+  to { transform: scaleX(1); }
+}
+.eyecare .opening-intro__image { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .opening-intro { display: none !important; }
+}
