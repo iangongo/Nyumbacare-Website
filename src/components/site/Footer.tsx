@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/nyumba-logo-light.png.asset.json";
+import logo from "@/assets/nyumba-logo-light.png";
 import { contact } from "./data";
 import { InstagramIcon, LinkedInIcon, MailIcon, PinIcon, WhatsAppIcon, XIcon } from "./Icons";
 
@@ -28,7 +28,7 @@ export function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-3">
         <div>
-          <img src={logo.url} alt="NyumbaCare" className="brand-logo h-16 w-auto" />
+          <img src={logo} alt="NyumbaCare" className="brand-logo h-16 w-auto" />
           <p className="mt-6 max-w-xs text-sm text-muted-foreground">Specialized deep cleaning for premium homes, villas and commercial properties on the Kenyan Coast.</p>
         </div>
         <div className="space-y-4 text-sm">

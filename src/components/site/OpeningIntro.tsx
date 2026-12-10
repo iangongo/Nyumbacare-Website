@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import logo from "@/assets/nyumba-logo-light.png.asset.json";
+import logo from "@/assets/nyumba-logo-light.png";
 import { Button } from "@/components/ui/button";
 import { shouldPlayOpeningIntro } from "./opening-intro-logic";
 
@@ -99,7 +99,7 @@ export function OpeningIntro({ heroImage }: { heroImage: string }) {
       </Button>
       <div className="opening-intro__content relative z-10 flex w-full flex-col items-center px-6 text-center">
         <img
-          src={logo.url}
+          src={logo}
           alt="NyumbaCare Kenya"
           className="opening-intro__logo h-14 w-auto object-contain md:h-20"
         />

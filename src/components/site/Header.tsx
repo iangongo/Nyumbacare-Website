@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import coastalWaves from "@/assets/coastal-waves.mp3";
-import logo from "@/assets/nyumba-logo-light.png.asset.json";
+import logo from "@/assets/nyumba-logo-light.png";
 import { contact } from "./data";
 import { EyeCareToggle, ThemeToggle } from "./Backdrop";
 
@@ -82,7 +82,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${scrolled || open ? "glass" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link to="/" onClick={() => setOpen(false)} aria-label="NyumbaCare home">
-          <img src={logo.url} alt="NyumbaCare" className="brand-logo h-12 w-auto" />
+          <img src={logo} alt="NyumbaCare" className="brand-logo h-12 w-auto" />
         </Link>
         <nav className="hidden items-center gap-9 md:flex">
           {nav.map((n) => (
